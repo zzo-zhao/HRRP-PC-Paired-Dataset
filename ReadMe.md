@@ -30,5 +30,17 @@ The `metadata.csv` file serves as the primary index for the entire dataset. It c
 If you find this dataset useful in your research, please cite our paper:
 
 ```
-[BibTeX entry will be provided here upon publication]
+@Article{rs18060868,
+AUTHOR = {Zhao, Zhenou and Yang, Zhuoyi and Zhang, Haitao and Wang, Yanwei and Meng, Kuo},
+TITLE = {Point-HRRP-Net: A Deep Fusion Framework via Bi-Directional Cross-Attention for Space Object Classification Using HRRP and Point Cloud},
+JOURNAL = {Remote Sensing},
+VOLUME = {18},
+YEAR = {2026},
+NUMBER = {6},
+ARTICLE-NUMBER = {868},
+URL = {https://www.mdpi.com/2072-4292/18/6/868},
+ISSN = {2072-4292},
+ABSTRACT = {High-Resolution Range Profile (HRRP)-based space object classification is severely limited by aspect sensitivity. Inspired by the intrinsic complementarity between HRRP and LiDAR point clouds, this work investigates the feasibility and effectiveness of fusing these two modalities to address this limitation. We propose the Point-HRRP-Net framework. This framework employs dual-stream extractors to independently encode HRRP electromagnetic signatures and 3D point cloud geometric topologies. Subsequently, a Bi-Directional Cross-Attention (Bi-CA) mechanism is designed to fuse the two modalities. To enable information interaction, this mechanism utilizes point-to-point attention to correlate radar scattering features with 3D geometric points, thereby constructing a comprehensive target representation. Due to data scarcity, we constructed a paired simulation dataset for evaluation. Experimental results demonstrate that the proposed framework consistently outperforms its constituent single-modality baselines. The model achieves 57.67% accuracy on the 180 split and demonstrates generalization capability to unseen viewpoints. Ablation studies further validate the efficacy of the Bi-CA mechanism and the selected feature extractors. Finally, we assess the potential sim-to-real discrepancies and evaluate deployment feasibility across various hardware platforms.},
+DOI = {10.3390/rs18060868}
+}
 ```
