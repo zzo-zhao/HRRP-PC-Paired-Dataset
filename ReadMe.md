@@ -6,9 +6,13 @@
 
 Each sample pairs a radar high-resolution range profile (HRRP) with a 3D point cloud of the same target. The dataset accompanies **Point-HRRP-Net**, published in *Remote Sensing* 18(6), 868 (2026).
 
-![Three targets at 45 degrees with point clouds above their corresponding radar range profiles](assets/paired-samples.png)
+![Cone, cylinder and cone–cylinder at 90 degrees. All three HRRPs peak at range bin 211.](assets/paired-samples.png)
 
-At 45°, the cylinder and composite have similar dominant peaks near bin 191. Their point clouds show different outlines. The panels use the same scales and show augmentation index 0. [Recreate this figure](scripts/preview.py) from the repository root with `python scripts/preview.py` (NumPy and Matplotlib).
+At 90°, all three samples peak at **range bin 211** (zero-based). Compare the upper outlines of the point clouds, especially the flat cylinder and the tapered cone–cylinder.
+
+Each column pairs one point cloud with its HRRP from augmentation index 0. The upper panels show all 256 points, tilted by 12° for display and scaled individually to fit. Brightness encodes depth. Thin lines join nearby points in the projection as a visual aid. The lower plots show bins 144–304 of the 512-bin profiles on a shared linear amplitude scale.
+
+[Recreate the figure](scripts/preview.py) from the repository root with `python scripts/preview.py` (NumPy and Matplotlib).
 
 ## Load one pair
 
@@ -20,7 +24,7 @@ from pathlib import Path
 import numpy as np
 
 with open("metadata.csv", encoding="utf-8-sig") as f:
-    row = next(r for r in csv.DictReader(f) if r["sample_id"] == "cone_45_aug0")
+    row = next(r for r in csv.DictReader(f) if r["sample_id"] == "cone_90_aug0")
 
 hrrp = np.loadtxt(Path("hrrp") / row["hrrp_filename"], delimiter=",")
 points = np.load(Path("pointclouds") / row["pointcloud_filename"], allow_pickle=False)
