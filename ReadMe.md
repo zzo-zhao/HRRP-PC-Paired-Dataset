@@ -1,10 +1,47 @@
-### **Dataset of Simulated Cone, Cylinder, and Cone-Cylinder Composite Targets**
+# Paired HRRP and point cloud dataset
 
-This dataset provides simulated data for three types of Perfect Electrical Conductor (PEC) targets: a cone, a cylinder, and a cone-cylinder composite. The detailed dimensional parameters for each target are illustrated in Figure 7.
+**8,688 simulated pairs** · 3 target classes · 2,896 pairs per class
 
-#### **Target Geometries**
+[Read the paper](https://doi.org/10.3390/rs18060868) · [Browse the sample index](metadata.csv) · [Cite this work](#citation)
 
-The dataset includes the following three simulated targets:
+Each sample pairs a radar high-resolution range profile (HRRP) with a 3D point cloud of the same target. The dataset accompanies **Point-HRRP-Net**, published in *Remote Sensing* 18(6), 868 (2026).
+
+![Three targets at 45 degrees with point clouds above their corresponding radar range profiles](assets/paired-samples.png)
+
+At 45°, the cylinder and composite have similar dominant peaks near bin 191. Their point clouds show different outlines. The panels use the same scales and show augmentation index 0. [Recreate this figure](scripts/preview.py) from the repository root with `python scripts/preview.py` (NumPy and Matplotlib).
+
+## Load one pair
+
+Use [metadata.csv](metadata.csv) to match files by sample ID. Each row includes the two filenames, angle (`theta`), augmentation index, class name, numeric label and split.
+
+```python
+import csv
+from pathlib import Path
+import numpy as np
+
+with open("metadata.csv", encoding="utf-8-sig") as f:
+    row = next(r for r in csv.DictReader(f) if r["sample_id"] == "cone_45_aug0")
+
+hrrp = np.loadtxt(Path("hrrp") / row["hrrp_filename"], delimiter=",")
+points = np.load(Path("pointclouds") / row["pointcloud_filename"], allow_pickle=False)
+xyz = points[:, :3]
+print(hrrp.shape, points.shape)  # (512,) (256, 4)
+```
+
+## Split in metadata.csv
+
+| Target | Label | Train | Validation | Test | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cone (`cone`) | 0 | 1,616 | 640 | 640 | 2,896 |
+| Cylinder (`cylinder`) | 1 | 1,616 | 640 | 640 | 2,896 |
+| Cone–cylinder (`mix`) | 2 | 1,616 | 640 | 640 | 2,896 |
+| **All** | | **4,848** | **1,920** | **1,920** | **8,688** |
+
+For custom splits, edit the `split` column in a copy of the index and keep each pair together.
+
+## Target geometry
+
+The simulations use perfect electrical conductors (PEC). See [Figure 7 in the paper](https://doi.org/10.3390/rs18060868) for the dimensions.
 
 *   **(a) Cone:** A cone with a base diameter of 0.5 meters and a height of 0.49 meters.
 *   **(b) Cylinder:** A cylinder with a diameter of 0.5 meters and a height of 0.5 meters.
@@ -12,24 +49,14 @@ The dataset includes the following three simulated targets:
 
 All dimensions are in meters. To ensure numerical stability during the simulation, the sharp tips of the cone and the cone-cylinder targets are replaced with small paraboloids, each with a radius of 0.01 meters. The points O₁, O₂, and O₃ denote the origin of each target's local coordinate system.
 
-#### **Dataset Structure**
+## Citation
 
-The dataset is organized into two main folders:
+Zhao, Z., Yang, Z., Zhang, H., Wang, Y., & Meng, K. (2026). [Point-HRRP-Net: A Deep Fusion Framework via Bi-Directional Cross-Attention for Space Object Classification Using HRRP and Point Cloud](https://doi.org/10.3390/rs18060868). *Remote Sensing*, 18(6), 868.
 
-*   `hrrp/`: This directory contains High-Resolution Range Profile (HRRP) data for the targets.
-*   `pointclouds/`: This directory contains the corresponding point cloud data for the targets.
+<details>
+<summary>BibTeX</summary>
 
-All files are indexed and described in the `metadata.csv` file. The filename convention is structured to be easily parsed and linked to the metadata.
-
-#### **Metadata and Usage**
-
-The `metadata.csv` file serves as the primary index for the entire dataset. It contains detailed information about each file. The final column, `split`, is provided to facilitate the division of the data into training, validation, and testing sets. Users can customize this column to create their own data splits and use a script to read this file for data loading and processing.
-
-#### **Citation**
-
-If you find this dataset useful in your research, please cite our paper:
-
-```
+```bibtex
 @Article{rs18060868,
 AUTHOR = {Zhao, Zhenou and Yang, Zhuoyi and Zhang, Haitao and Wang, Yanwei and Meng, Kuo},
 TITLE = {Point-HRRP-Net: A Deep Fusion Framework via Bi-Directional Cross-Attention for Space Object Classification Using HRRP and Point Cloud},
@@ -40,7 +67,8 @@ NUMBER = {6},
 ARTICLE-NUMBER = {868},
 URL = {https://www.mdpi.com/2072-4292/18/6/868},
 ISSN = {2072-4292},
-ABSTRACT = {High-Resolution Range Profile (HRRP)-based space object classification is severely limited by aspect sensitivity. Inspired by the intrinsic complementarity between HRRP and LiDAR point clouds, this work investigates the feasibility and effectiveness of fusing these two modalities to address this limitation. We propose the Point-HRRP-Net framework. This framework employs dual-stream extractors to independently encode HRRP electromagnetic signatures and 3D point cloud geometric topologies. Subsequently, a Bi-Directional Cross-Attention (Bi-CA) mechanism is designed to fuse the two modalities. To enable information interaction, this mechanism utilizes point-to-point attention to correlate radar scattering features with 3D geometric points, thereby constructing a comprehensive target representation. Due to data scarcity, we constructed a paired simulation dataset for evaluation. Experimental results demonstrate that the proposed framework consistently outperforms its constituent single-modality baselines. The model achieves 57.67% accuracy on the 180 split and demonstrates generalization capability to unseen viewpoints. Ablation studies further validate the efficacy of the Bi-CA mechanism and the selected feature extractors. Finally, we assess the potential sim-to-real discrepancies and evaluate deployment feasibility across various hardware platforms.},
 DOI = {10.3390/rs18060868}
 }
 ```
+
+</details>
